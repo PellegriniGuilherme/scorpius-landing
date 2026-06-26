@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------------------------------
+ * Base reset + global tokens (T126 — landing design system)
+ *
+ * NÃO confundir com src/styles/tokens.css do Hub (slate + laranja).
+ * Aqui usamos charcoal + amber (diferenciação obrigatória Atlas).
+ * --------------------------------------------------------------------------- */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Smooth scroll para âncoras internas (#features, #api, etc) */
+    scroll-behavior: smooth;
+    /* Previne layout shift quando scrollbar aparece/desaparece */
+    scrollbar-gutter: stable;
+    /* Anti-FOUC para dark mode: evita flash branco */
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: theme('colors.bg.base');
+    color: theme('colors.text.secondary');
+    font-family: theme('fontFamily.sans');
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100dvh;
+  }
+
+  /* Selection — amber com texto escuro */
+  ::selection {
+    background-color: theme('colors.accent.DEFAULT');
+    color: theme('colors.bg.base');
+  }
+
+  /* Focus ring acessível — amber outline (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid theme('colors.accent.DEFAULT');
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+
+  /* Headings usam text.primary (warm white) */
+  h1, h2, h3, h4, h5, h6 {
+    color: theme('colors.text.primary');
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  /* Code/mono usa font mono */
+  code, kbd, pre, samp {
+    font-family: theme('fontFamily.mono');
+    font-size: 0.9em;
+  }
+}
+
+@layer components {
+  /* Container premium com respiro generoso */
+  .container-premium {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-8 lg:px-12;
+  }
+
+  /* Botão CTA principal (amber) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-lg bg-accent px-6 py-3
+           font-semibold text-bg-base
+           transition-all duration-200
+           hover:bg-accent-hover hover:shadow-lg hover:shadow-accent/20
+           active:bg-accent-deep active:scale-[0.98]
+           disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  /* Botão secundário (ghost com borda) */
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-lg border border-border-strong bg-bg-elevated/50 px-6 py-3
+           font-semibold text-text-primary backdrop-blur
+           transition-all duration-200
+           hover:border-accent hover:bg-bg-elevated
+           active:scale-[0.98];
+  }
+
+  /* Card de feature/section */
+  .card-feature {
+    @apply rounded-2xl border border-border bg-bg-elevated/60 p-6
+           backdrop-blur-sm transition-all duration-300
+           hover:border-accent/40 hover:bg-bg-elevated;
+  }
+
+  /* Code block inline (chips de endpoint) */
+  .code-chip {
+    @apply inline-flex items-center gap-1.5 rounded-md border border-border
+           bg-bg-inset px-2.5 py-1 font-mono text-sm text-text-primary;
+  }
+
+  /* Eyebrow label (pre-heading) */
+  .eyebrow {
+    @apply inline-block text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+}
+
+@layer utilities {
+  /* Hide scrollbar mas mantém scroll funcional */
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    scrollbar-width: none;
+  }
+
+  /* Glow amber sutil */
+  .glow-amber {
+    box-shadow:
+      0 0 0 1px rgba(245, 158, 11, 0.1),
+      0 8px 30px -8px rgba(245, 158, 11, 0.25);
+  }
+}
